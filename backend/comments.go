@@ -44,7 +44,7 @@ func GetCommentsByPost(db *sql.DB) http.HandlerFunc {
 		}
 		defer rows.Close()
 
-		var comments []Comment
+		comments := []Comment{}
 		for rows.Next() {
 			var c Comment
 			if err := rows.Scan(
